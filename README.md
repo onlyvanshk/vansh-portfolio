@@ -1,4 +1,4 @@
-# Vansh Kumar — Dynamic Portfolio (Stage 3 — upgraded UI/UX)
+# Vansh Kumar — Dynamic Portfolio 
 
 A responsive portfolio built with **HTML, CSS and vanilla JavaScript**. No frontend framework is used.
 
