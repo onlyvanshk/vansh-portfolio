@@ -1,0 +1,135 @@
+/* ============================================================
+   Minimal professional theme — loads LAST and overrides tokens.
+   Palette: warm paper / ink neutrals + ONE muted green accent.
+   Change --a1 (and --a1-rgb) to re-colour the whole site.
+   ============================================================ */
+:root{
+  --bg:#f4f2ed;--bg2:#fbfaf7;--text:#1a1917;--muted:#6a665e;
+  --line:rgba(26,25,23,.13);--card:rgba(255,255,255,.55);--card-solid:#fbfaf7;
+  --a1:#2d5a4a;--a2:#2d5a4a;--a3:#b4532a;
+  --a1-rgb:45,90,74;--a2-rgb:45,90,74;
+  --on-accent:#f4f2ed;
+  --grad:linear-gradient(var(--a1),var(--a1));           /* flat accent, no rainbow */
+  --shadow:0 18px 44px -26px rgba(26,25,23,.28);
+  --btn-dark-bg:#1a1917;--btn-dark-fg:#f4f2ed;
+}
+[data-theme="dark"]{
+  --bg:#11110f;--bg2:#181816;--text:#ecebe5;--muted:#9b988e;
+  --line:rgba(236,235,229,.11);--card:rgba(255,255,255,.03);--card-solid:#1a1a17;
+  --a1:#9ccbb5;--a2:#9ccbb5;--a3:#d98b5f;
+  --a1-rgb:156,203,181;--a2-rgb:156,203,181;
+  --on-accent:#11110f;
+  --shadow:0 18px 44px -24px rgba(0,0,0,.7);
+  --btn-dark-bg:#ecebe5;--btn-dark-fg:#11110f;
+}
+
+/* remove the "AI" decoration */
+.aurora,.cursor-glow,#bgCanvas{display:none!important}
+body::after{opacity:.03}
+.profile-glow,.evaluator-panel::before{display:none}
+.orbit{border-color:var(--line)}
+.orbit::before{background:var(--a1);box-shadow:none;width:9px;height:9px}
+.hero h1 span{filter:none}
+.section-heading h2 span,.hero h1 span,.evaluator-panel h2 span,.admin-heading h1 span{animation:none}
+::selection{background:var(--a1);color:var(--on-accent)}
+
+/* surfaces: flat, quiet */
+.site-header{background:rgba(244,242,237,.78)}
+[data-theme="dark"] .site-header{background:rgba(17,17,15,.78)}
+.evaluator-panel{background:var(--card)}
+.stats-strip>div:hover,.research-card:hover{box-shadow:var(--shadow)}
+.brand span{color:var(--a1);background:none;-webkit-text-fill-color:currentColor}
+
+/* accent text must stay readable in both themes */
+[data-theme="dark"] .tag{color:var(--a1)}
+.tag{background:rgba(var(--a1-rgb),.12)}
+.text-link,.project-more,.timeline time,.eyebrow,.typed{color:var(--a1)}
+
+/* buttons */
+.btn-dark::after{background:var(--a1)}
+.btn-dark:hover{color:var(--on-accent);box-shadow:none}
+.btn-light:hover{box-shadow:none}
+.filter-btn.active{background:var(--a1);color:var(--on-accent);box-shadow:none}
+.skill-icon{background:var(--a1);color:var(--on-accent);box-shadow:none}
+.skill-list span:hover{background:var(--a1);color:var(--on-accent)}
+.copy-btn:hover,.to-top:hover{background:var(--a1);color:var(--on-accent)}
+.research-card:hover .research-arrow{background:var(--a1);color:var(--on-accent)}
+.research-index{-webkit-text-stroke:1.5px var(--a1)}
+.dots a.active{background:var(--a1);box-shadow:none}
+.scroll-progress{background:var(--a1)}
+.cursor-dot{background:var(--a1)}.cursor-ring{border-color:var(--a1)}
+.cursor-ring.hot{background:rgba(var(--a1-rgb),.1);border-color:var(--a1)}
+.cursor{color:var(--a3)}
+.cmd-item.sel{background:rgba(var(--a1-rgb),.14)}
+
+/* photo card: thin neutral frame instead of gradient border */
+.profile-card.has-photo{border:1px solid var(--line);background:var(--card-solid);border-radius:28px}
+.profile-card.has-photo::after{background:linear-gradient(180deg,transparent 55%,rgba(10,10,9,.72) 100%)}
+
+/* status colours: muted, semantic only */
+.status-Completed{background:rgba(45,106,79,.12);color:#2d6a4f}
+.status-Prototype{background:rgba(160,120,20,.13);color:#8a6a12}
+.status-Concept{background:rgba(63,95,134,.12);color:#3f5f86}
+.status-Research{background:rgba(180,83,42,.12);color:#9a4222}
+[data-theme="dark"] .status-Completed{background:rgba(134,211,168,.12);color:#86d3a8}
+[data-theme="dark"] .status-Prototype{background:rgba(227,192,92,.12);color:#e3c05c}
+[data-theme="dark"] .status-Concept{background:rgba(157,184,217,.12);color:#9db8d9}
+[data-theme="dark"] .status-Research{background:rgba(230,162,124,.12);color:#e6a27c}
+.project-card::before{background:var(--a1)}
+.project-card[data-status="Completed"]::before{background:#2d6a4f}
+.project-card[data-status="Prototype"]::before{background:#b8902a}
+.project-card[data-status="Concept"]::before{background:#3f5f86}
+.project-card[data-status="Research"]::before{background:#b4532a}
+.skill-card::after{background:var(--a1)}
+.eval-ring{background:conic-gradient(var(--a1) calc(var(--p)*1%),var(--line) 0)}
+.stats-strip strong{background:none;color:var(--text);-webkit-text-fill-color:currentColor}
+.about-lead b{background:none;color:var(--a1);-webkit-text-fill-color:currentColor}
+.eval-ok i{color:#2d8a5f}.eval-warn i{color:#b8902a}.eval-bad i{color:#c0443a}
+
+/* project dialog: features + links */
+.dialog-sub{font-size:.72rem;letter-spacing:.18em;color:var(--muted);margin:6px 0 12px;font-family:var(--f-head)}
+.feature-list{list-style:none;display:grid;gap:9px;margin-bottom:22px}
+.feature-list li{position:relative;padding-left:22px;font-size:.93rem;color:var(--text)}
+.feature-list li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:2px;background:var(--a1)}
+.dialog-links{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dialog-body{padding-right:6px}
+
+/* ============ Contact form: validation, loading, status ============ */
+:root{--ok:#2d6a4f;--ok-rgb:45,106,79;--err:#b3392f;--err-rgb:179,57,47}
+[data-theme="dark"]{--ok:#86d3a8;--ok-rgb:134,211,168;--err:#ef8a80;--err-rgb:239,138,128}
+.contact-form{position:relative}
+.contact-form label{position:relative}
+.contact-form input,.contact-form textarea{font-size:1rem;width:100%}
+.field-error{color:var(--err);font-size:.78rem;font-weight:500;line-height:1.4}
+.field-error:empty{display:none}
+.field-foot{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.field-count{margin-left:auto;font-size:.72rem;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.field-count.is-near{color:var(--err)}
+.contact-form [aria-invalid="true"]{border-color:var(--err)!important;box-shadow:0 0 0 4px rgba(var(--err-rgb),.12)!important}
+.contact-form input[readonly],.contact-form textarea[readonly]{opacity:.7;cursor:progress}
+/* honeypot: invisible to people, visible to bots */
+.hp-field{position:absolute!important;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+/* button states */
+.contact-form button[type="submit"]{justify-self:start;justify-content:center;min-width:180px}
+.contact-form button[type="submit"]:disabled{opacity:.75;cursor:not-allowed;transform:none!important}
+.btn-label{font-weight:inherit}
+.btn-spinner{display:none;width:16px;height:16px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;position:relative;z-index:1}
+.contact-form.is-sending .btn-spinner{display:inline-block}
+.contact-form.is-sending .btn-arrow{display:none}
+.contact-form.is-sending .btn-dark::after{opacity:0}
+/* result banner */
+.form-status{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;border:1px solid var(--line);font-size:.9rem;line-height:1.55;font-weight:500;animation:rise .4s both}
+.form-status[hidden]{display:none}
+.form-status::before{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:700;margin-top:1px}
+.form-status.is-success{color:var(--ok);background:rgba(var(--ok-rgb),.1);border-color:rgba(var(--ok-rgb),.4)}
+.form-status.is-success::before{content:"✓";background:var(--ok);color:var(--bg)}
+.form-status.is-error{color:var(--err);background:rgba(var(--err-rgb),.08);border-color:rgba(var(--err-rgb),.4)}
+.form-status.is-error::before{content:"!";background:var(--err);color:var(--bg)}
+.form-status a{text-decoration:underline;font-weight:600;color:inherit;word-break:break-all}
+/* responsive */
+@media(max-width:900px){.contact-form{padding:28px}}
+@media(max-width:480px){
+  .contact-form{padding:22px 18px;border-radius:22px}
+  .contact-form button[type="submit"]{width:100%;justify-self:stretch}
+}
+.form-status-text{min-width:0;overflow-wrap:anywhere}
