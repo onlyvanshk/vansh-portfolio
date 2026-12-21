@@ -57,7 +57,7 @@ window.PORTFOLIO_DEFAULT = {
               "REST API"
           ],
           "github": "https://github.com/onlyvanshk/FLEXORA-ai",
-          "live": "https://flexora-ai.vercel.app"
+          "live": ""
       },
       {
           "id": "p3",
